@@ -10,6 +10,7 @@ module BillettoEvents
       ingested = 0
       skipped  = 0
       response.each do |raw|
+        raw = raw.with_indifferent_access
         if BillettoEvent.exists?(billetto_id: raw[:id].to_s)
           puts "Skipping already ingested event: #{raw[:title]}"
           skipped += 1
@@ -20,8 +21,8 @@ module BillettoEvents
           billetto_id: raw[:id].to_s,
           title:       raw[:title],
           description: raw[:description],
-          starts_at:   raw[:starts_at],
-          image_url:   raw.dig(:cover_image, :url),
+          starts_at:   raw[:startdate],
+          image_url:   raw[:image_link],
         )
 
         Rails.configuration.event_store.publish(
