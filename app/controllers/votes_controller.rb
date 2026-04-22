@@ -4,10 +4,11 @@ class VotesController < ApplicationController
   def create
     # To do setup clerk
     @current_user_id = session[:user_id] || params[:event_id].to_i + 1
+    event = BillettoEvent.find(params[:event_id])
 
     Rails.configuration.command_bus.call(
       BillettoEvents::CastVote.new(
-        billetto_event_id: params[:event_id],
+        billetto_event_id: event.billetto_id,
         user_id:           @current_user_id,
         direction:         params[:direction]
       )
