@@ -7,7 +7,7 @@ module ReadModels
     end
 
     def call(fact)
-      event_id = fact.data.fetch(:billetto_event_id)
+      billetto_event_id = fact.data.fetch(:billetto_event_id)
       column   = fact.is_a?(::BillettoEvents::EventUpvoted) ? :upvotes : :downvotes
 
       ApplicationRecord.transaction do

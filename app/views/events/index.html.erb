@@ -4,6 +4,7 @@
 
 <div class="row row-cols-1 row-cols-md-3 g-4">
   <% @events.each do |event| %>
+    <% vote_count = @vote_counts[event.billetto_id] %>
     <div class="col">
       <div class="card h-100 shadow-sm">
         <% if event.image_url.present? %>
@@ -16,12 +17,16 @@
         <div class="card-body">
           <h5 class="card-title"><%= event.title %></h5>
           <p class="text-muted">
-            <small>📅 <%= event.starts_at.strftime("%d %B %Y, %H:%M") %></small>
+            <small><%= event.starts_at.strftime("%d %B %Y, %H:%M") %></small>
           </p>
           <p class="card-text"><%= truncate(strip_tags(event.description), length: 150) %></p>
         </div>
         <div class="card-footer d-flex justify-content-between align-items-center">
           <%= link_to "View Details", event_path(event), class: "btn btn-primary btn-sm" %>
+          <span>
+            <%= vote_count&.upvotes || 0 %>
+            <%= vote_count&.downvotes || 0 %>
+          </span>
         </div>
       </div>
     </div>

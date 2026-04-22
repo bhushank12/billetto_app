@@ -11,8 +11,36 @@
 
   <div class="col-md-6">
     <h1><%= @event.title %></h1>
-    <p class="text-muted">📅 <%= @event.starts_at.strftime("%d %B %Y, %H:%M") %></p>
+    <p class="text-muted"><%= @event.starts_at.strftime("%d %B %Y, %H:%M") %></p>
     <hr>
     <p><%= simple_format(strip_tags(@event.description)) %></p>
+
+    <div class="card mt-4">
+      <div class="card-body">
+        <h5 class="card-title">Vote for this event</h5>
+
+        <div class="d-flex align-items-center gap-3 mt-3">
+          <%= button_to event_votes_path(@event),
+              params: { direction: "up" },
+              method: :post,
+              class: "btn btn-success btn-lg" do %>
+            <%= @vote_count.upvotes || 0 %>
+          <% end %>
+
+          <%= button_to event_votes_path(@event),
+              params: { direction: "down" },
+              method: :post,
+              class: "btn btn-danger btn-lg" do %>
+            <%= @vote_count.downvotes || 0 %>
+          <% end %>
+        </div>
+
+        <% unless @current_user_id %>
+          <p class="text-muted mt-2">
+            <small>Please log in to vote</small>
+          </p>
+        <% end %>
+      </div>
+    </div>
   </div>
 </div>
