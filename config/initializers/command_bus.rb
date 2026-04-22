@@ -1,4 +1,4 @@
 Rails.configuration.command_bus = ->(command) do
-  command.validate!
+  raise ActiveModel::ValidationError, command unless command.valid?
   command.call
 end
