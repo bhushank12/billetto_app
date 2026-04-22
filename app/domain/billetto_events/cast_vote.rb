@@ -2,9 +2,9 @@ module BillettoEvents
   class CastVote
     include Command::Executable
 
-    attribute :billetto_event_id, String
-    attribute :user_id, String
-    attribute :direction, String
+    attribute :billetto_event_id, :string
+    attribute :user_id, :string
+    attribute :direction, :string
 
     validates :billetto_event_id, :user_id, :direction, presence: true
     validates :direction, inclusion: { in: %w[up down] }
@@ -12,6 +12,7 @@ module BillettoEvents
     def call
       already_voted = Rails.configuration.event_store
         .read.stream("Votes$#{billetto_event_id}")
+        .to_a
         .select { |e| e.data[:user_id] == user_id }
         .any?
 
