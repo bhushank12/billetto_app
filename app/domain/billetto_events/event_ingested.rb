@@ -1,7 +1,7 @@
 module BillettoEvents
   class EventIngested < RailsEventStore::Event
     SCHEMA = {
-      billetto_id: String,
+      billetto_event_id: String,
       title: String,
       description: String,
       starts_at: String,

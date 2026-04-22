@@ -7,11 +7,11 @@ module ReadModels
     end
 
     def call(fact)
-      event_id = fact.data.fetch(:event_id)
+      event_id = fact.data.fetch(:billetto_event_id)
       column   = fact.is_a?(::BillettoEvents::EventUpvoted) ? :upvotes : :downvotes
 
       ApplicationRecord.transaction do
-        record = Record.find_or_initialize_by(billetto_event_id: event_id)
+        record = Record.find_or_initialize_by(billetto_event_id: billetto_event_id)
         record.lock! if record.persisted?
         record[column] = (record[column] || 0) + 1
         record.save!

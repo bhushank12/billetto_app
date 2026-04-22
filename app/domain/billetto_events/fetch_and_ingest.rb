@@ -17,6 +17,12 @@ module BillettoEvents
           next
         end
 
+        if raw[:startdate].blank? || raw[:title].blank?
+          puts "Skipping event with missing data: #{raw[:id]} - #{raw[:title]}"
+          skipped += 1
+          next
+        end
+
         event = BillettoEvent.create!(
           billetto_id: raw[:id].to_s,
           title:       raw[:title],
@@ -27,7 +33,7 @@ module BillettoEvents
 
         Rails.configuration.event_store.publish(
           BillettoEvents::EventIngested.new(data: {
-            billetto_id: event.billetto_id,
+            billetto_event_id: event.billetto_id,
             title:       event.title,
             description: event.description,
             starts_at:   event.starts_at.iso8601,
