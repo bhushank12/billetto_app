@@ -3,9 +3,18 @@ module BillettoEvents
     include Command::Executable
 
     def call
+      puts "Starting Billetto event ingestion..."
       response = BillettoApiClient.fetch_events
+      puts "Fetched #{response.size} events from API"
+
+      ingested = 0
+      skipped  = 0
       response.each do |raw|
-        next if BillettoEvent.exists?(billetto_id: raw[:id])
+        if BillettoEvent.exists?(billetto_id: raw[:id].to_s)
+          puts "Skipping already ingested event: #{raw[:title]}"
+          skipped += 1
+          next
+        end
 
         event = BillettoEvent.create!(
           billetto_id: raw[:id].to_s,
@@ -25,7 +34,13 @@ module BillettoEvents
           }),
           stream_name: "BillettoEvents$all"
         )
+
+        puts "Ingested: #{event.title}"
+        ingested += 1
       end
+
+      puts ""
+      puts "Done! Ingested: #{ingested}, Skipped: #{skipped}"
     end
   end
 end
