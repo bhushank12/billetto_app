@@ -1,15 +1,18 @@
 class BillettoApiClient
   include HTTParty
-  base_uri 'https://api.billetto.com'
+  base_uri 'https://billetto.dk'
 
   def self.fetch_events
-    response = get('/v4/events',
-      headers: { 'Authorization' => "ApiKey #{ENV['BILLETTO_API_KEY']}" },
-      query: { per_page: 100 }
+    response = get('/api/v3/public/events',
+      headers: {
+        'Accept'       => 'application/json',
+        'Api-Keypair'  => ENV['BILLETTO_API_KEY_SECRET']
+      }
     )
-    raise "Billetto API error: #{response.code}" unless response.success?
 
-    response.parsed_response.fetch('data', []).map { |e| e.deep_symbolize_keys }
+    raise "Billetto API error: #{response.code} - #{response.body}" unless response.success?
+
+    response.parsed_response.fetch('data', [])
   rescue HTTParty::Error => e
     Rails.logger.error("Billetto API failure: #{e.message}")
     []
