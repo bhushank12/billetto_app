@@ -1,5 +1,8 @@
 class ApplicationSubscriptions
   def handlers
-    BillettoEvents.subscriptions
+    {
+      BillettoEvents::EventUpvoted   => ReadModels::VoteCount,
+      BillettoEvents::EventDownvoted => ReadModels::VoteCount,
+    }
   end
 end

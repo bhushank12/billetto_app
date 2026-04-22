@@ -24,6 +24,12 @@ module BillettoApp
     # config.time_zone = "Central Time (US & Canada)"
     # config.eager_load_paths << Rails.root.join("extras")
 
-    config.autoload_paths << Rails.root.join("lib")
+    config.autoload_paths += [
+      Rails.root.join("app/domain"),
+    ]
+
+    config.eager_load_paths += [
+      Rails.root.join("app/domain"),
+    ]
   end
 end
