@@ -1,0 +1,18 @@
+<div class="mb-3">
+  <%= link_to "← Back to Events", events_path, class: "btn btn-outline-secondary" %>
+</div>
+
+<div class="row">
+  <div class="col-md-6">
+    <% if @event.image_url.present? %>
+      <img src="<%= @event.image_url %>" class="img-fluid rounded shadow" />
+    <% end %>
+  </div>
+
+  <div class="col-md-6">
+    <h1><%= @event.title %></h1>
+    <p class="text-muted">📅 <%= @event.starts_at.strftime("%d %B %Y, %H:%M") %></p>
+    <hr>
+    <p><%= simple_format(strip_tags(@event.description)) %></p>
+  </div>
+</div>
