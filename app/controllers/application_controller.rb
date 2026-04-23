@@ -1,6 +1,9 @@
+# app/controllers/application_controller.rb
 class ApplicationController < ActionController::Base
   allow_browser versions: :modern
   before_action :set_current_user
+
+  rescue_from ActiveRecord::RecordNotFound, with: :not_found
 
   private
 
@@ -10,6 +13,13 @@ class ApplicationController < ActionController::Base
 
   def require_auth
     redirect_to root_path, alert: "Please log in to vote." unless @current_user_id
+  end
+
+  def not_found
+    respond_to do |format|
+      format.html { redirect_to root_path, alert: "Event not found." }
+      format.json { render json: { error: "Not found" }, status: :not_found }
+    end
   end
 
   def clerk_user_id
