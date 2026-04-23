@@ -1,0 +1,64 @@
+---
+openapi: 3.0.1
+info:
+  title: API V1
+  version: v1
+paths:
+  "/events":
+    get:
+      summary: List upcoming events
+      tags:
+      - Events
+      responses:
+        '200':
+          description: events found
+  "/events/{id}":
+    get:
+      summary: Show event
+      tags:
+      - Events
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: event found
+        '404':
+          description: event not found
+  "/events/{event_id}/votes":
+    post:
+      summary: Cast vote
+      tags:
+      - Votes
+      parameters:
+      - name: event_id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '302':
+          description: vote cast successfully
+        '400':
+          description: invalid vote
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                direction:
+                  type: string
+                  enum:
+                  - up
+                  - down
+              required:
+              - direction
+servers:
+- url: https://{defaultHost}
+  variables:
+    defaultHost:
+      default: www.example.com
