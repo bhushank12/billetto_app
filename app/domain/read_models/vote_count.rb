@@ -4,6 +4,15 @@ module ReadModels
 
     class Record < ApplicationRecord
       self.table_name = "vote_counts"
+
+      def self.for_events(events)
+        where(billetto_event_id: events.pluck(:billetto_id))
+          .index_by(&:billetto_event_id)
+      end
+
+      def self.for_event(event)
+        find_or_initialize_by(billetto_event_id: event.billetto_id)
+      end
     end
 
     def call(fact)

@@ -1,30 +1,23 @@
 class EventsController < ApplicationController
   def index
     @events = BillettoEvent.upcoming
-    @vote_counts = ReadModels::VoteCount::Record
-      .where(billetto_event_id: @events.pluck(:billetto_id))
-      .index_by(&:billetto_event_id)
+    @vote_counts = ReadModels::VoteCount::Record.for_events(@events)
   end
 
   def show
     @event = BillettoEvent.find(params[:id])
-    @vote_count = ReadModels::VoteCount::Record
-      .find_or_initialize_by(billetto_event_id: @event.billetto_id)
-    if @current_user_id
-      @already_voted = Rails.configuration.event_store
-        .read
-        .stream("Votes$#{@event.billetto_id}")
-        .to_a
-        .any? { |e| e.data[:user_id] == @current_user_id }
-    end
+    @vote_count = ReadModels::VoteCount::Record.for_event(@event)
+    @already_voted = @event.voted_by?(@current_user_id)
 
     respond_to do |format|
       format.html
-      format.json do
-        render json: { id: @event.id, title: @event.title, starts_at: @event.starts_at,
-          upvotes: @vote_count.upvotes.to_i, downvotes: @vote_count.downvotes.to_i
-        }
-      end
+      format.json { render json: @event.as_api_json(@vote_count) }
     end
+  end
+
+  private
+
+  def set_event
+    @event = BillettoEvent.find(params[:id])
   end
 end
