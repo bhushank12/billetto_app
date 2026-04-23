@@ -7,6 +7,12 @@
   <% end %>
 </div>
 
+<% if @events.empty? %>
+  <div class="alert alert-info text-center">
+    No upcoming events available.
+  </div>
+<% end %>
+
 <div class="row row-cols-1 row-cols-md-3 g-4">
   <% @events.each do |event| %>
     <% vote_count = @vote_counts[event.billetto_id] %>
