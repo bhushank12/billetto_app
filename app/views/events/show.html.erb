@@ -1,29 +1,42 @@
 <div class="mb-3">
-  <%= link_to "← Back to Events", events_path, class: "btn btn-outline-secondary" %>
+  <%= link_to events_path, class: "btn btn-outline-secondary" do %>
+    <i class="bi bi-arrow-left"></i> Back to Events
+  <% end %>
 </div>
 
 <div class="row">
   <div class="col-md-6">
     <% if @event.image_url.present? %>
       <img src="<%= @event.image_url %>" class="img-fluid rounded shadow" />
+    <% else %>
+      <div class="bg-secondary text-white d-flex align-items-center justify-content-center rounded" style="height: 300px;">
+        <i class="bi bi-image fs-1"></i>
+      </div>
     <% end %>
   </div>
 
   <div class="col-md-6">
     <h1><%= @event.title %></h1>
-    <p class="text-muted"><%= @event.starts_at.strftime("%d %B %Y, %H:%M") %></p>
+    <p class="text-muted">
+      <i class="bi bi-calendar3"></i>
+      <%= @event.starts_at.strftime("%d %B %Y, %H:%M") %>
+    </p>
     <hr>
     <p><%= simple_format(strip_tags(@event.description)) %></p>
 
     <div class="card mt-4">
       <div class="card-body">
-        <h5 class="card-title">Vote for this event</h5>
+        <h5 class="card-title">
+          <i class="bi bi-hand-thumbs-up"></i>
+          Vote for this event
+        </h5>
         <% if @current_user_id %>
           <div class="d-flex align-items-center gap-3 mt-3">
             <%= button_to event_votes_path(@event),
                 params: { direction: "up" },
                 method: :post,
                 class: "btn btn-success btn-lg" do %>
+              <i class="bi bi-hand-thumbs-up-fill"></i>
               <%= @vote_count.upvotes || 0 %>
             <% end %>
 
@@ -31,15 +44,27 @@
                 params: { direction: "down" },
                 method: :post,
                 class: "btn btn-danger btn-lg" do %>
+              <i class="bi bi-hand-thumbs-down-fill"></i>
               <%= @vote_count.downvotes || 0 %>
             <% end %>
+            <p class="text-muted mt-2">
+              <small>
+                <i class="bi bi-info-circle"></i>
+                You can only vote once per event
+              </small>
+            </p>
           </div>
         <% else %>
-          <p class="text-muted mt-2">Please sign in to vote</p>
+          <p class="text-muted mt-2">
+            <i class="bi bi-lock"></i>
+            Please sign in to vote
+          </p>
+
           <button class="btn btn-primary" id="vote-signin-btn" disabled>
+            <i class="bi bi-box-arrow-in-right"></i>
             Sign In to Vote
           </button>
-      <% end %>
+        <% end %>
       </div>
     </div>
   </div>
