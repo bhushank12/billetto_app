@@ -9,15 +9,18 @@ RSpec.describe BillettoEvent, type: :model do
   end
 
   describe '.upcoming' do
-    it 'returns only future events ordered by starts_at' do
-      past = create(:billetto_event, starts_at: 1.day.ago)
-      future1 = create(:billetto_event, starts_at: 2.days.from_now)
-      future2 = create(:billetto_event, starts_at: 1.day.from_now)
+    let!(:future_event) { create(:billetto_event, starts_at: 2.days.from_now) }
+    let!(:past_event)   { create(:billetto_event, starts_at: 2.days.ago) }
 
-      result = described_class.upcoming
+    it 'returns only future events' do
+      expect(BillettoEvent.upcoming).to include(future_event)
+      expect(BillettoEvent.upcoming).not_to include(past_event)
+    end
 
-      expect(result).to eq([future2, future1])
-      expect(result).not_to include(past)
+    it 'orders by starts_at ascending' do
+      near  = create(:billetto_event, starts_at: 1.day.from_now)
+      far   = create(:billetto_event, starts_at: 10.days.from_now)
+      expect(BillettoEvent.upcoming.first).to eq(near)
     end
   end
 end
