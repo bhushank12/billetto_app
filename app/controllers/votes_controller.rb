@@ -12,7 +12,7 @@ class VotesController < ApplicationController
   rescue ActiveModel::ValidationError => e
     respond_to do |format|
       format.html { redirect_to event_path(@event), alert: "Error: #{e.message}" }
-      format.json { render json: { error: e.message }, status: :unprocessable_entity }
+      format.json { render json: { error: e.message }, status: :unprocessable_content }
     end
   end
 

@@ -3,13 +3,13 @@ require 'swagger_helper'
 RSpec.describe 'Votes API', type: :request do
 
   let!(:event)   { create(:billetto_event) }
-  let(:user_id)  { 'user_clerk_123' }
+  let(:user_id)  { '12' }
 
   # Correct auth stub — stubs the method that actually sets @current_user_id
-  def stub_auth(uid)
+  def stub_auth(id)
     allow_any_instance_of(ApplicationController)
       .to receive(:clerk_user_id)
-      .and_return(uid)
+      .and_return(id)
   end
 
   path '/events/{event_id}/votes' do
@@ -57,7 +57,7 @@ RSpec.describe 'Votes API', type: :request do
         end
 
         run_test! do
-          expect(response).to have_http_status(:unprocessable_entity)
+          expect(response).to have_http_status(:unprocessable_content)
           json = JSON.parse(response.body)
           expect(json['error']).to be_present
         end
@@ -200,7 +200,7 @@ RSpec.describe 'Votes API', type: :request do
           params:  { direction: 'sideways' }.to_json,
           headers: { 'Content-Type' => 'application/json', 'Accept' => 'application/json' }
 
-        expect(response).to have_http_status(:unprocessable_entity)
+        expect(response).to have_http_status(:unprocessable_content)
         expect(JSON.parse(response.body)['error']).to be_present
       end
     end

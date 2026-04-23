@@ -46,7 +46,7 @@ paths:
       responses:
         '200':
           description: vote cast successfully
-        '400':
+        '422':
           description: invalid direction
         '302':
           description: redirects to root when not authenticated
