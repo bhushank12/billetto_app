@@ -17,5 +17,14 @@ class EventsController < ApplicationController
         .to_a
         .any? { |e| e.data[:user_id] == @current_user_id }
     end
+
+    respond_to do |format|
+      format.html
+      format.json do
+        render json: { id: @event.id, title: @event.title, starts_at: @event.starts_at,
+          upvotes: @vote_count.upvotes.to_i, downvotes: @vote_count.downvotes.to_i
+        }
+      end
+    end
   end
 end
