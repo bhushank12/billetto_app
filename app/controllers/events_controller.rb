@@ -10,5 +10,12 @@ class EventsController < ApplicationController
     @event = BillettoEvent.find(params[:id])
     @vote_count = ReadModels::VoteCount::Record
       .find_or_initialize_by(billetto_event_id: @event.billetto_id)
+    if @current_user_id
+      @already_voted = Rails.configuration.event_store
+        .read
+        .stream("Votes$#{@event.billetto_id}")
+        .to_a
+        .any? { |e| e.data[:user_id] == @current_user_id }
+    end
   end
 end
