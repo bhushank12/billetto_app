@@ -75,4 +75,4 @@ async function loadClerk() {
   }
 }
 
-document.addEventListener('DOMContentLoaded', loadClerk);
+document.addEventListener('turbo:load', loadClerk);
