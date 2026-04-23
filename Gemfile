@@ -42,7 +42,7 @@ gem "thruster", require: false
 
 gem "rails_event_store"
 gem "httparty"
-gem "clerk-sdk-ruby"
+gem "clerk-sdk-ruby", require: "clerk"
 
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem

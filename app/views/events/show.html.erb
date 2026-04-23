@@ -18,28 +18,28 @@
     <div class="card mt-4">
       <div class="card-body">
         <h5 class="card-title">Vote for this event</h5>
+        <% if @current_user_id %>
+          <div class="d-flex align-items-center gap-3 mt-3">
+            <%= button_to event_votes_path(@event),
+                params: { direction: "up" },
+                method: :post,
+                class: "btn btn-success btn-lg" do %>
+              <%= @vote_count.upvotes || 0 %>
+            <% end %>
 
-        <div class="d-flex align-items-center gap-3 mt-3">
-          <%= button_to event_votes_path(@event),
-              params: { direction: "up" },
-              method: :post,
-              class: "btn btn-success btn-lg" do %>
-            <%= @vote_count.upvotes || 0 %>
-          <% end %>
-
-          <%= button_to event_votes_path(@event),
-              params: { direction: "down" },
-              method: :post,
-              class: "btn btn-danger btn-lg" do %>
-            <%= @vote_count.downvotes || 0 %>
-          <% end %>
-        </div>
-
-        <% unless @current_user_id %>
-          <p class="text-muted mt-2">
-            <small>Please log in to vote</small>
-          </p>
-        <% end %>
+            <%= button_to event_votes_path(@event),
+                params: { direction: "down" },
+                method: :post,
+                class: "btn btn-danger btn-lg" do %>
+              <%= @vote_count.downvotes || 0 %>
+            <% end %>
+          </div>
+        <% else %>
+          <p class="text-muted mt-2">Please sign in to vote</p>
+          <button class="btn btn-primary" id="vote-signin-btn" disabled>
+            Sign In to Vote
+          </button>
+      <% end %>
       </div>
     </div>
   </div>
