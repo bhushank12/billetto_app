@@ -30,20 +30,26 @@ paths:
           description: event not found
   "/events/{event_id}/votes":
     post:
-      summary: Cast vote
+      summary: Cast a vote on an event
       tags:
       - Votes
+      operationId: castVote
+      security:
+      - clerk_session: []
       parameters:
       - name: event_id
         in: path
         required: true
+        description: Database ID of the event
         schema:
-          type: string
+          type: integer
       responses:
-        '302':
+        '200':
           description: vote cast successfully
         '400':
-          description: invalid vote
+          description: invalid direction
+        '302':
+          description: redirects to root when not authenticated
       requestBody:
         content:
           application/json:
