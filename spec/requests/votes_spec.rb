@@ -48,7 +48,7 @@ RSpec.describe 'Votes API', type: :request do
       end
 
       # 400 — invalid direction triggers command bus error
-      response '400', 'invalid direction' do
+      response '422', 'invalid direction' do
         let(:event_id) { event.id }
         let(:vote)     { { direction: 'sideways' } }
 
@@ -57,7 +57,7 @@ RSpec.describe 'Votes API', type: :request do
         end
 
         run_test! do
-          expect(response).to have_http_status(:bad_request)
+          expect(response).to have_http_status(:unprocessable_entity)
           json = JSON.parse(response.body)
           expect(json['error']).to be_present
         end
@@ -200,7 +200,7 @@ RSpec.describe 'Votes API', type: :request do
           params:  { direction: 'sideways' }.to_json,
           headers: { 'Content-Type' => 'application/json', 'Accept' => 'application/json' }
 
-        expect(response).to have_http_status(:bad_request)
+        expect(response).to have_http_status(:unprocessable_entity)
         expect(JSON.parse(response.body)['error']).to be_present
       end
     end
